@@ -63,15 +63,26 @@ document.addEventListener('DOMContentLoaded', function () {
     var pauseBtn = document.querySelector('.slider-pause');
     var progressFill = document.querySelector('.progress-fill');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var DURATION = 5000;
     var index = 0;
     var hoverPaused = false;
     var manualPaused = false;
 
+    // Preload all carousel images and tighten fade timing for smooth transitions
+    slides.forEach(function (s) {
+      s.style.transition = 'opacity 0.6s ease-in-out';
+      s.querySelectorAll('img').forEach(function (img) {
+        img.loading = 'eager';
+      });
+    });
+
     function isPaused() { return hoverPaused || manualPaused; }
 
     function syncPausedVisual() {
-      slider.classList.toggle('is-paused', isPaused());
+      var paused = isPaused();
+      slider.classList.toggle('is-paused', paused);
+      if (progressFill) {
+        progressFill.style.animationPlayState = paused ? 'paused' : 'running';
+      }
     }
 
     function restartProgress() {
@@ -107,13 +118,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     slider.addEventListener('mouseenter', function () { hoverPaused = true; syncPausedVisual(); });
     slider.addEventListener('mouseleave', function () { hoverPaused = false; syncPausedVisual(); });
-    slider.addEventListener('focusin', function () { hoverPaused = true; syncPausedVisual(); });
-    slider.addEventListener('focusout', function () { hoverPaused = false; syncPausedVisual(); });
+
+    if (progressFill && !reduceMotion) {
+      progressFill.addEventListener('animationend', function () {
+        if (!isPaused()) show(index + 1);
+      });
+    }
 
     show(0);
-    if (!reduceMotion) {
-      setInterval(function () { if (!isPaused()) show(index + 1); }, DURATION);
-    }
   }
 
 });

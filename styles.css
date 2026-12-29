@@ -80,7 +80,7 @@ img,svg{display:block;max-width:100%;}
 .btn-primary:hover{background:var(--btn-hover);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(0,0,0,0.35);}
 .btn-ghost{background:transparent;color:var(--text);border:1.5px solid rgba(0,0,0,0.15);}
 .btn-ghost:hover{border-color:var(--teal-deep);color:var(--accent);transform:translateY(-3px);}
-.btn-onteal{background:var(--cream);color:var(--teal-deep);}
+.btn-onteal{background:var(--cream);color:var(--teal-dark-bg);}
 .btn-onteal:hover{background:var(--white);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(0,0,0,0.35);}
 :focus-visible{outline:2.5px solid var(--teal-bright);outline-offset:3px;}
 
@@ -131,6 +131,7 @@ img,svg{display:block;max-width:100%;}
 :root[data-theme="dark"] :is(.btn-ghost,.slider-pause){border-color:rgba(255,255,255,0.25);}
 :root[data-theme="dark"] .btn-ghost:hover{border-color:var(--accent);}
 :root[data-theme="dark"] .social-icon:hover{background:var(--surface);}
+:root[data-theme="dark"] .maps-block img{width:136px;height:136px;padding:8px;background:var(--white);border-radius:8px;}
 :root[data-theme="dark"] .slider-dot{background:rgba(70,196,196,0.35);}
 :root[data-theme="dark"] .slider-dot.is-active{background:var(--accent);}
 :root[data-theme="dark"] .site-footer{border-top:1px solid rgba(255,255,255,0.1);}
@@ -270,21 +271,21 @@ img,svg{display:block;max-width:100%;}
 .consult-note{text-align:center;margin-top:44px;font-size:0.9rem;color:var(--text-soft);font-style:italic;}
 
 /* ---------- CTA / Booking band ---------- */
-.cta-band{position:relative;overflow:hidden;background:linear-gradient(155deg, var(--teal-deep), var(--teal-dark-bg) 78%);color:var(--white);padding:96px 0 84px;}
+.cta-band{position:relative;overflow:hidden;background:linear-gradient(155deg, var(--teal-deep) -30%, var(--teal-dark-bg) 55%);color:var(--white);padding:96px 0 84px;}
 .cta-band::before{
   content:"";position:absolute;inset:0;
-  background:radial-gradient(500px 300px at 12% 15%, rgba(70,196,196,0.35), transparent 60%),
+  background:radial-gradient(500px 300px at 12% 15%, rgba(70,196,196,0.14), transparent 60%),
              radial-gradient(600px 400px at 92% 100%, rgba(255,255,255,0.08), transparent 60%);
 }
 .cta-band .wrap{position:relative;}
 .cta-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px;}
-.cta-band .eyebrow{color:var(--teal-bright);}
+.cta-band .eyebrow{color:var(--white);}
 .cta-band .eyebrow::before{background:var(--white);}
 .cta-band h2{color:var(--white);font-size:clamp(1.9rem,3.2vw,2.6rem);max-width:14ch;margin-top:14px;}
-.cta-band p.lead{color:rgba(255,255,255,0.82);max-width:40ch;margin:0;}
+.cta-band p.lead{color:var(--white);max-width:40ch;margin:0;}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .info-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius);padding:28px 26px;backdrop-filter:blur(6px);}
-.info-card h4{font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:12px;}
+.info-card h4{font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mint);margin-bottom:12px;}
 .info-card p,.info-card a{font-size:0.98rem;line-height:1.55;margin:0;}
 .info-card a:hover{text-decoration:underline;}
 
